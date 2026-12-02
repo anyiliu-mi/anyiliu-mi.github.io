@@ -22,7 +22,7 @@ const featuredProjects = allProjects
         I am an Associate Professor in the Department of Computer Science and Engineering at <a href="https://www.oakland.edu/" target="_blank" rel="noopener noreferrer">Oakland University</a>. I received my Ph.D. degree from the Department of Computer Science at <a href="https://www.gmu.edu/" target="_blank" rel="noopener noreferrer">George Mason University</a>.
       </p>
       <p>
-        My research lies at the intersection of systems security, software engineering, and artificial intelligence. I am particularly interested in how we can build systems that remain secure and reliable even as they incorporate probabilistic AI components.
+        My research lies at the intersection of <mark class="kw">systems security</mark>, <mark class="kw">software engineering</mark>, and <mark class="kw">artificial intelligence</mark>. I am particularly interested in how we can build systems that remain secure and reliable even as they incorporate probabilistic AI components.
       </p>
 
       <h3>Research Interests</h3>
@@ -86,6 +86,15 @@ const featuredProjects = allProjects
   .bio a:hover {
     color: var(--color-accent);
     text-decoration-color: var(--color-accent);
+  }
+
+  .bio mark.kw {
+    background-color: #FDE68A;
+    color: var(--color-text);
+    font-weight: 700;
+    font-style: italic;
+    padding: 0 0.2em;
+    border-radius: var(--radius-sm);
   }
 
   .bio h3 {
