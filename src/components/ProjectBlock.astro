@@ -1,10 +1,15 @@
 ---
 /**
- * One research programme: the film, a short description, and the papers.
+ * One research programme: its film or films, a short description, and the
+ * papers.
  *
- * The video is lazy and poster-backed, and it only starts playing once it is
- * actually on screen — three autoplaying films stacked down one page is three
- * decoders running for content the visitor cannot see.
+ * Every video is lazy and poster-backed, and only starts once it is actually
+ * on screen — autoplaying films stacked down one page is a decoder running per
+ * film for content the visitor cannot see.
+ *
+ * A film carrying a score starts muted like the rest, because sound a visitor
+ * did not ask for is worse than no sound, and offers a toggle instead. Muted
+ * is also what lets it autoplay at all.
  */
 import type { Project } from "../data/research-projects";
 
@@ -22,22 +27,34 @@ const { project: p } = Astro.props;
 
   <h2>{p.title}</h2>
 
-  <figure>
-    <video
-      src={p.video}
-      poster={p.poster}
-      loop
-      muted
-      playsinline
-      preload="none"
-      data-autoplay-in-view
-      aria-label={p.caption}
-    ></video>
-    <figcaption>
-      <span>{p.caption}</span>
-      <span class="badge" set:html={p.badge} />
-    </figcaption>
-  </figure>
+  {
+    p.films.map((f) => (
+      <figure>
+        <video
+          src={f.src}
+          poster={f.poster}
+          loop
+          muted
+          playsinline
+          preload="none"
+          data-autoplay-in-view
+          aria-label={f.caption}
+        />
+        <figcaption>
+          <span class="cap">{f.caption}</span>
+          <span class="tail">
+            {f.sound && (
+              <button type="button" class="sound" data-sound-toggle aria-pressed="false">
+                <span class="dot" aria-hidden="true" />
+                <span class="slabel">Sound off</span>
+              </button>
+            )}
+            <span class="badge" set:html={f.badge} />
+          </span>
+        </figcaption>
+      </figure>
+    ))
+  }
 
   <div class="cols">
     <div class="blurb">
@@ -91,6 +108,10 @@ const { project: p } = Astro.props;
     border: 1px solid var(--hairline);
     background: var(--ink);
   }
+  /* two films in one programme read as a pair, not as two sections */
+  figure + figure {
+    margin-top: 16px;
+  }
   video {
     width: 100%;
     height: auto;
@@ -112,9 +133,53 @@ const { project: p } = Astro.props;
     padding: 9px 14px;
     border-top: 1px solid var(--hairline-dark);
   }
+  .cap {
+    min-width: 0;
+  }
+  .tail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 0 0 auto;
+  }
   .badge {
     color: var(--signal-dark);
     flex: 0 0 auto;
+  }
+
+  /* The toggle borrows the figcaption's own voice rather than introducing a
+     control style the rest of the site does not have. */
+  .sound {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 5px 9px;
+    background: transparent;
+    border: 1px solid var(--hairline-dark);
+    color: var(--on-ink);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+  .sound:hover {
+    color: var(--paper);
+    border-color: var(--on-ink);
+  }
+  .sound .dot {
+    width: 7px;
+    height: 7px;
+    background: var(--on-ink);
+    flex: 0 0 auto;
+  }
+  .sound[aria-pressed="true"] {
+    color: var(--paper);
+    border-color: var(--signal-dark);
+  }
+  .sound[aria-pressed="true"] .dot {
+    background: var(--signal-dark);
   }
 
   .cols {
@@ -202,11 +267,24 @@ const { project: p } = Astro.props;
     .note {
       font-size: 11.5px;
     }
+    /* a real tap target, like the nav and topbar links get */
+    .sound {
+      min-height: 44px;
+      padding: 0 12px;
+    }
   }
 
   @media (max-width: 760px) {
     .authors {
       font-size: 13px;
+    }
+  }
+
+  /* under reduced motion the film itself is hidden by the global rule, so a
+     control for its sound would point at nothing */
+  @media (prefers-reduced-motion: reduce) {
+    .sound {
+      display: none;
     }
   }
 
@@ -224,7 +302,7 @@ const { project: p } = Astro.props;
     figcaption {
       flex-direction: column;
       align-items: flex-start;
-      gap: 5px;
+      gap: 7px;
     }
   }
 </style>
@@ -256,5 +334,21 @@ const { project: p } = Astro.props;
       { rootMargin: "100px 0px", threshold: 0.25 }
     );
     vids.forEach((v) => io.observe(v));
+  }
+
+  // Sound toggle. The video stays muted until the visitor asks for audio --
+  // which also means the un-mute happens inside a user gesture, so the browser
+  // allows it.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-sound-toggle]")) {
+    const vid = btn.closest("figure")?.querySelector("video");
+    const label = btn.querySelector(".slabel");
+    if (!vid || !label) continue;
+
+    btn.addEventListener("click", () => {
+      vid.muted = !vid.muted;
+      btn.setAttribute("aria-pressed", String(!vid.muted));
+      label.textContent = vid.muted ? "Sound off" : "Sound on";
+      if (!vid.muted && vid.paused) vid.play().catch(() => {});
+    });
   }
 </script>

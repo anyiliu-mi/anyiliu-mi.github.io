@@ -15,15 +15,26 @@ export interface Paper {
   note?: string;
 }
 
+/**
+ * One film. A programme may show more than one: project 01 shows the aircraft
+ * actually flying before it shows what the attack does to it in simulation,
+ * because "this is a rendering" is the first thing a reader assumes otherwise.
+ */
+export interface Film {
+  src: string;
+  poster: string;
+  caption: string;
+  badge: string;
+  /** set when the file carries a score, which makes the page offer a sound toggle */
+  sound?: boolean;
+}
+
 export interface Project {
   idx: string;
   years: string;
   funder: string;
   title: string;
-  video: string;
-  poster: string;
-  caption: string;
-  badge: string;
+  films: Film[];
   desc: string;
   papers: Paper[];
 }
@@ -36,10 +47,21 @@ export const projects: Project[] = [
     years: "2025 — now",
     funder: "NASA #80NSSC20M0124",
     title: "Poisoning the shared-memory control plane of an LLM-driven UAV fleet",
-    video: "/media/v-aeromind.mp4",
-    poster: "/media/p-aeromind.jpg",
-    caption: "logged PX4/Gazebo SITL · the shared store drawn above the world it describes",
-    badge: "22.5 s &nbsp;·&nbsp; loop",
+    films: [
+      {
+        src: "/media/v-flight.mp4",
+        poster: "/media/p-flight.jpg",
+        caption: "the airframe the attack is written against · Rochester, Sept 2025",
+        badge: "Field &nbsp;·&nbsp; 22.5 s",
+        sound: true,
+      },
+      {
+        src: "/media/v-aeromind.mp4",
+        poster: "/media/p-aeromind.jpg",
+        caption: "logged PX4/Gazebo SITL · the shared store drawn above the world it describes",
+        badge: "22.5 s &nbsp;·&nbsp; loop",
+      },
+    ],
     desc:
       "An LLM-driven fleet does not coordinate by talking to itself. It coordinates " +
       "through a typed shared store that every agent reads and treats as fact — and " +
@@ -76,10 +98,14 @@ export const projects: Project[] = [
     years: "2026",
     funder: "Oakland University URC",
     title: "When memory hurts: the agent's own history as the attacker's amplifier",
-    video: "/media/v-memory.mp4",
-    poster: "/media/p-memory.jpg",
-    caption: "ReAct planner · four evidence channels · TTL memory",
-    badge: "Loop &nbsp;·&nbsp; no audio",
+    films: [
+      {
+        src: "/media/v-memory.mp4",
+        poster: "/media/p-memory.jpg",
+        caption: "ReAct planner · four evidence channels · TTL memory",
+        badge: "Loop &nbsp;·&nbsp; no audio",
+      },
+    ],
     desc:
       "Persistent memory is supposed to make a fleet smarter across missions. It also " +
       "makes it <strong>durably</strong> wrong. One stale observation, retained past " +
@@ -104,10 +130,14 @@ export const projects: Project[] = [
     years: "2024 — now",
     funder: "MSU Innovation Center ADVANCE",
     title: "DRONEFLY: a world model for testing autonomy under contest",
-    video: "/media/v-dronefly.mp4",
-    poster: "/media/p-dronefly.jpg",
-    caption: "Gazebo + ODE · annotations projected from the flight log",
-    badge: "Loop &nbsp;·&nbsp; no audio",
+    films: [
+      {
+        src: "/media/v-dronefly.mp4",
+        poster: "/media/p-dronefly.jpg",
+        caption: "Gazebo + ODE · annotations projected from the flight log",
+        badge: "Loop &nbsp;·&nbsp; no audio",
+      },
+    ],
     desc:
       "A closed-loop simulator where a defence is measured rather than argued about. " +
       "A five-aircraft cohort flying assigned survey lanes against eight unregistered " +
