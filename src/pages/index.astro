@@ -1,119 +1,442 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import RecentNews from '../components/RecentNews.astro';
-import ProjectGrid from '../components/ProjectGrid.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { getCollection } from 'astro:content';
+/**
+ * Home, in the approved "Instrument" design.
+ *
+ * The board this follows covers the masthead, the inverted research-position
+ * statement, About, and Selected Publications. Three things that exist on the
+ * previous homepage had no slot on that board and are carried over here rather
+ * than dropped: the Research Interests breakdown, the full news list (the
+ * layout's ticker only teases it), and the visitor map widgets.
+ *
+ * The previous homepage is archived at /v1 and tagged v1 in git.
+ */
+import InstrumentLayout from "../layouts/InstrumentLayout.astro";
+import news from "../data/news.json";
 
-const allProjects = await getCollection('projects');
-const featuredProjects = allProjects
-  .filter((project) => project.data.featured)
-  .sort((a, b) => b.data.year - a.data.year)
-  .slice(0, 4);
+const SELECTED = [
+  {
+    venue: "AsiaCCS",
+    year: "2027",
+    title:
+      "AeroMind: Poisoning the Shared-Memory Control Plane of an LLM-Driven Multi-UAV System",
+    authors: 'I. Odat, <strong class="me">A. Liu</strong>, Y. Qiang, Y. Li',
+  },
+  {
+    venue: "ACM/IEEE",
+    year: "SEC 2023",
+    title:
+      "Net-GPT: A LLM-Empowered Man-in-the-Middle Chatbot for Unmanned Aerial Vehicles",
+    authors: 'B. Piggott, S. Patil, G. Feng, et al., <strong class="me">A. Liu</strong>',
+  },
+  {
+    venue: "IEEE TIFS",
+    year: "2019",
+    title: "LiveForen: Ensuring Live Forensic Integrity in the Cloud",
+    authors: '<strong class="me">A. Liu</strong>, H. Fu, Y. Hong, J. Liu, Y. Li',
+  },
+];
+
+const INTERESTS = [
+  {
+    head: "AI Security",
+    body: "Physical AI security. Robust agentic systems.",
+  },
+  {
+    head: "Systems Security",
+    body: "Cloud, mobile and IoT/CPS security. Hardware-assisted execution environments.",
+  },
+  {
+    head: "Forensics",
+    body: "Digital forensics. Intrusion detection, prevention and correlation.",
+  },
+];
+
+// newest first; the layout's ticker carries the same source, abbreviated
+const recent = [...news].reverse();
 ---
 
-<BaseLayout title="Anyi Liu - Security & AI Research">
-  <!-- About Me -->
-  <section class="section">
-    <SectionHeader title="About Me" href="#" linkText="" />
-    <div class="bio">
-      <p>
-        I am an Associate Professor in the Department of Computer Science and Engineering at <a href="https://www.oakland.edu/" target="_blank" rel="noopener noreferrer">Oakland University</a>. I received my Ph.D. degree from the Department of Computer Science at <a href="https://www.gmu.edu/" target="_blank" rel="noopener noreferrer">George Mason University</a>.
-      </p>
-      <p>
-        My research lies at the intersection of <mark class="kw">systems security</mark>, <mark class="kw">software engineering</mark>, and <mark class="kw">artificial intelligence</mark>. I am particularly interested in how we can build systems that remain secure and reliable even as they incorporate probabilistic AI components.
-      </p>
+<InstrumentLayout
+  title="Anyi Liu — Systems Security, AI Security, Digital Forensics"
+  current="Home"
+>
+  <div class="masthead">
+    <div class="headrow">
+      <h1 class="rise">Anyi Liu</h1>
+      <div class="rise d1 role">
+        <div class="mono mono-strong sig">Associate Professor</div>
+        <div class="sub">
+          Systems Security &nbsp;·&nbsp; AI Security &nbsp;·&nbsp; Digital Forensics
+        </div>
+      </div>
+    </div>
+    <div class="rule-in d2 bar"></div>
+  </div>
 
-      <h3>Research Interests</h3>
-      <ul>
-        <li><strong>AI Security:</strong> Physical AI Security. Robust Agentic Systems.</li>
-        <li><strong>System Security:</strong> Cloud, Mobile, and IoT/CPS Security, Hardware-assisted Execution Environments.</li>
-        <li><strong>Forensics:</strong> Digital Forensics, Intrusion Detection, Prevention, and Correlation.</li>
-      </ul>
+  <section class="inversion">
+    <div class="rise d1 mono mono-strong label">Research Position</div>
+    <p class="rise d2 statement">
+      I study what breaks when autonomous systems begin deciding for themselves —
+      and build the forensics that prove it.
+    </p>
+  </section>
+
+  <section class="block">
+    <div class="mono mono-strong sect">About</div>
+    <div class="prose">
+      <p>
+        I am an Associate Professor in the Department of Computer Science and
+        Engineering at <a href="https://www.oakland.edu/" target="_blank" rel="noopener noreferrer">Oakland
+        University</a>, and received my Ph.D. in Computer Science from
+        <a href="https://www.gmu.edu/" target="_blank" rel="noopener noreferrer">George Mason University</a>.
+      </p>
+      <p>
+        My work sits where <strong>systems security</strong>, <strong>software
+        engineering</strong> and <strong>artificial intelligence</strong> meet —
+        specifically, how a system stays trustworthy once <strong>probabilistic
+        components</strong> start issuing its commands.
+      </p>
+      <p>
+        Recent work attacks and defends the control planes of <strong>LLM-driven
+        multi-UAV systems</strong>, and builds <strong>live forensic integrity</strong>
+        for cloud infrastructure.
+      </p>
     </div>
   </section>
 
-  <!-- Recent News Ticker -->
-  <section class="section news-section">
-    <SectionHeader title="Recent News" href="#" linkText="" />
-    <RecentNews />
+  <section class="block">
+    <div class="mono mono-strong sect">Research Interests</div>
+    <div class="interests">
+      {
+        INTERESTS.map((i) => (
+          <div class="interest">
+            <div class="ihead">{i.head}</div>
+            <div class="ibody">{i.body}</div>
+          </div>
+        ))
+      }
+    </div>
   </section>
 
-  <section class="section">
-    <SectionHeader title="Selected Sponsored Projects" href="/research/projects" linkText="View all projects" />
-    <ProjectGrid>
-      {featuredProjects.map((project) => (
-        <ProjectCard
-          title={project.data.title}
-          summary={project.data.summary}
-          year={project.data.year}
-          category={project.data.category}
-          slug={project.slug}
-          tags={project.data.tags}
-        />
-      ))}
-    </ProjectGrid>
+  <section class="block">
+    <div class="sectrow">
+      <div class="mono mono-strong sect">Selected Publications</div>
+      <a class="mono more" href="/publications">All publications &rarr;</a>
+    </div>
+    <ol class="pubs">
+      {
+        SELECTED.map((p) => (
+          <li>
+            <span class="venue mono">{p.venue}<br />{p.year}</span>
+            <span>
+              <a class="ptitle" href="/publications">{p.title}</a>
+              <span class="authors" set:html={p.authors} />
+            </span>
+          </li>
+        ))
+      }
+    </ol>
   </section>
 
-  <section class="section" style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-top: 1.5rem;">
-    <!-- Map Widget -->
-    <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=wEGmg-lIGopAIXX7Y0GZ48LXfpHDxLZMrEQ--w4yprk&cl=ffffff&w=a"></script>
-    
-    <!-- Globe Widget -->
-    <script type="text/javascript" id="mmvst_globe" src="//mapmyvisitors.com/globe.js?d=5Be599d8xtIbrM8ByaeLuoDSemB4L9yFm7ZvJc3P9Yk"></script>
+  <section class="block">
+    <div class="sectrow">
+      <div class="mono mono-strong sect">Recent News</div>
+      <a class="mono more" href="/research">Research programmes &rarr;</a>
+    </div>
+    <ol class="news">
+      {
+        recent.map((n: { date: string; text: string }) => (
+          <li>
+            <span class="ndate mono">{n.date}</span>
+            <span class="ntext">{n.text}</span>
+          </li>
+        ))
+      }
+    </ol>
   </section>
-</BaseLayout>
+
+  <details class="block visitors">
+    <summary class="mono mono-strong sect">Visitors <span class="hint">— show map</span></summary>
+    <div class="widgets">
+      <script
+        type="text/javascript"
+        id="mapmyvisitors"
+        src="//mapmyvisitors.com/map.js?d=wEGmg-lIGopAIXX7Y0GZ48LXfpHDxLZMrEQ--w4yprk&cl=ffffff&w=a"
+        is:inline></script>
+      <script
+        type="text/javascript"
+        id="mmvst_globe"
+        src="//mapmyvisitors.com/globe.js?d=5Be599d8xtIbrM8ByaeLuoDSemB4L9yFm7ZvJc3P9Yk"
+        is:inline></script>
+    </div>
+  </details>
+
+</InstrumentLayout>
 
 <style>
-  .section {
-    margin-bottom: var(--space-8);
+  .masthead {
+    padding: 46px var(--gutter) 0;
   }
-  
-  .bio {
-    font-size: 1.05rem;
-    line-height: 1.5;
-    color: var(--color-text);
+  .headrow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
   }
-
-  .bio a {
-    color: var(--color-text);
-    text-decoration: underline;
-    text-decoration-color: var(--color-border);
-    text-underline-offset: 4px;
-  }
-
-  .bio a:hover {
-    color: var(--color-accent);
-    text-decoration-color: var(--color-accent);
-  }
-
-  .bio mark.kw {
-    background-color: #FDE68A;
-    color: var(--color-text);
+  h1 {
+    font-size: 88px;
     font-weight: 700;
-    font-style: italic;
-    padding: 0 0.2em;
-    border-radius: var(--radius-sm);
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+    white-space: nowrap;
+  }
+  .role {
+    text-align: right;
+    padding-bottom: 10px;
+    flex: 0 0 auto;
+  }
+  .sub {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 8px;
+    white-space: nowrap;
+  }
+  .bar {
+    height: 3px;
+    background: var(--signal);
+    margin-top: 26px;
   }
 
-  .bio h3 {
-    font-family: var(--font-sans);
-    font-size: 1.35rem;
-    margin-top: var(--space-5);
-    margin-bottom: var(--space-3);
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: var(--space-1);
+  /* the one inversion in the page */
+  .inversion {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 46px var(--gutter) 50px;
+    margin-top: 46px;
+  }
+  .inversion .label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--signal-dark);
+  }
+  .statement {
+    margin: 20px 0 0;
+    font-family: var(--disp);
+    font-size: 44px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.13;
+    max-width: 820px;
   }
 
-  .bio ul {
-    list-style: disc outside;
-    margin-left: var(--space-4);
-    margin-bottom: var(--space-3);
+  .block {
+    padding: 52px var(--gutter) 0;
+  }
+  .block:last-of-type {
+    padding-bottom: 56px;
+  }
+  .sect {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--signal);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  .sectrow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .sectrow .sect {
+    flex: 1 1 auto;
+  }
+  .more {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--signal);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
   }
 
-  .bio li {
-    margin-bottom: var(--space-2);
+  .prose {
+    max-width: 800px;
+  }
+  .prose p {
+    margin: 0 0 15px;
+    font-size: 17.5px;
+    line-height: 1.62;
+  }
+  .prose p:last-child {
+    margin-bottom: 0;
+  }
+  .prose a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--hairline);
+  }
+  .prose a:hover {
+    text-decoration-color: var(--signal);
+  }
+
+  .interests {
+    display: flex;
+    gap: 44px;
+    max-width: 980px;
+  }
+  .interest {
+    flex: 1 1 0;
+  }
+  .ihead {
+    font-family: var(--disp);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    margin-bottom: 7px;
+  }
+  .ibody {
+    font-size: 14.5px;
+    line-height: 1.56;
+    color: var(--muted);
+  }
+
+  .pubs,
+  .news {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 920px;
+  }
+  .pubs li,
+  .news li {
+    display: flex;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .venue {
+    flex: 0 0 78px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--signal);
+    padding-top: 3px;
     line-height: 1.45;
+  }
+  .ptitle {
+    font-family: var(--disp);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.32;
+    display: block;
+  }
+  .authors {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  .ndate {
+    flex: 0 0 104px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--signal);
+    padding-top: 4px;
+  }
+  .ntext {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* Both visitor widgets size themselves from their container and between them
+     render 1803px tall -- more than the whole rest of the homepage, in a
+     saturated blue this palette does not contain. Collapsed by default: the
+     scripts still load and still count the visit on page load, so the counter
+     keeps working either way, and the page stays the page. */
+  .visitors > summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .visitors > summary::-webkit-details-marker {
+    display: none;
+  }
+  .visitors .hint {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .visitors[open] .hint {
+    visibility: hidden;
+  }
+  .widgets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+    max-width: 880px;
+  }
+  .widgets > :global(*) {
+    flex: 0 1 420px;
+    max-width: 420px;
+    min-width: 0;
+    border: 1px solid var(--hairline);
+  }
+
+  @media (max-width: 900px) {
+    h1 {
+      font-size: 58px;
+    }
+    .statement {
+      font-size: 30px;
+    }
+    .interests {
+      flex-direction: column;
+      gap: 22px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    h1 {
+      font-size: 44px;
+    }
+    .headrow {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .role {
+      text-align: left;
+      padding-bottom: 0;
+    }
+    .sub {
+      white-space: normal;
+    }
+    .statement {
+      font-size: 25px;
+    }
+    .sectrow {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+    .more {
+      border-bottom: 0;
+      margin-bottom: 14px;
+      padding-bottom: 0;
+    }
+    .pubs li,
+    .news li {
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ndate,
+    .venue {
+      flex: 0 0 auto;
+    }
   }
 </style>
