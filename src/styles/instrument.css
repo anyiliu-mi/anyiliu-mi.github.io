@@ -38,13 +38,17 @@
      * tablet no longer renders the same 46px heading as a 320px phone. */
     --h-page: clamp(40px, 7.2vw, 76px);
     --h-home: clamp(42px, 8.4vw, 88px);
-    --h-lead: clamp(19px, 2.4vw, 25px);
-    --h-statement: clamp(24px, 3.6vw, 44px);
+    /* Every page opens with a statement and is followed by reading prose.
+     * Both are single tokens so the ratio between them (1.61x on a laptop,
+     * 1.39x on a phone) is identical on every page by construction and cannot
+     * drift as pages are edited. */
+    --h-statement: clamp(23px, 2.4vw, 29px);
+    --body: 18px;
 
     background: var(--paper);
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 17.5px;
+    font-size: var(--body);
     line-height: 1.62;
     -webkit-font-smoothing: antialiased;
 }
@@ -109,6 +113,10 @@
  * voice rather than patching individual callers.
  */
 @media (max-width: 760px) {
+    .instrument {
+        --body: 16.5px;
+    }
+
     .instrument .mono {
         font-size: 12px;
     }
