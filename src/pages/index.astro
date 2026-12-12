@@ -119,6 +119,23 @@ const recent = [...news].reverse();
 
   <section class="block">
     <div class="sectrow">
+      <div class="mono mono-strong sect">Recent News</div>
+      <a class="mono more" href="/research">Research programmes &rarr;</a>
+    </div>
+    <ol class="news">
+      {
+        recent.map((n: { date: string; text: string }) => (
+          <li>
+            <span class="ndate mono">{n.date}</span>
+            <span class="ntext">{n.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="block">
+    <div class="sectrow">
       <div class="mono mono-strong sect">Selected Publications</div>
       <a class="mono more" href="/publications">All publications &rarr;</a>
     </div>
@@ -131,23 +148,6 @@ const recent = [...news].reverse();
               <a class="ptitle" href="/publications">{p.title}</a>
               <span class="authors" set:html={p.authors} />
             </span>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="block">
-    <div class="sectrow">
-      <div class="mono mono-strong sect">Recent News</div>
-      <a class="mono more" href="/research">Research programmes &rarr;</a>
-    </div>
-    <ol class="news">
-      {
-        recent.map((n: { date: string; text: string }) => (
-          <li>
-            <span class="ndate mono">{n.date}</span>
-            <span class="ntext">{n.text}</span>
           </li>
         ))
       }

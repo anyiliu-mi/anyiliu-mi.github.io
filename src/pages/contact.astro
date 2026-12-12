@@ -1,85 +1,298 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+/**
+ * Contact, in the "Instrument" design.
+ *
+ * Same row grammar as /teaching and /publications: a mono label in the left
+ * column, the value in the content column.
+ *
+ * The address is still a PNG rather than text. That is deliberate on the
+ * previous page and kept here — rendering it as markup would hand it to every
+ * scraper that visits. It is the one element on the site not set in the page's
+ * own typeface, which is the price of that.
+ */
+import InstrumentLayout from "../layouts/InstrumentLayout.astro";
+
+const SOCIAL = [
+  {
+    label: "Google Scholar",
+    href: "https://scholar.google.com/citations?user=KfveCmIAAAAJ",
+    note: "Citations and metrics",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/anyi-liu-oakland",
+    note: "Professional profile",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/anyiliu-mi",
+    note: "Code and artifacts",
+  },
+];
 ---
 
-<BaseLayout title="Contact - Anyi Liu">
-  <div class="contact-container">
-    <h1>Contact</h1>
-    
-    <p class="intro">
-      I am always open to discussing new research collaborations, speaking opportunities, or consulting work regarding AI safety and system security.
-    </p>
-
-    <div class="contact-details">
-      <div class="method">
-        <h3>Email</h3>
-        <p><img src="/images/email.png" alt="Email" class="email-img" /></p>
-      </div>
-
-      <div class="method">
-        <h3>Office</h3>
-        <p>
-          526 Engineering Center<br>
-          2200 N. Squirrel Road<br>
-          Rochester, MI 48309-4478
-        </p>
-      </div>
-
-      <div class="method">
-        <h3>Social</h3>
-        <ul class="social-links">
-          <li><a href="https://scholar.google.com/citations?user=KfveCmIAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
-          <li><a href="https://www.linkedin.com/in/anyi-liu-oakland" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://github.com/anyiliu-mi" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        </ul>
+<InstrumentLayout title="Contact — Anyi Liu" current="Contact">
+  <div class="head">
+    <div class="headrow">
+      <h1 class="rise">Contact</h1>
+      <div class="rise d1 tagline">
+        <div class="mono mono-strong sig">526 Engineering Center</div>
+        <div class="sub">Oakland University &nbsp;·&nbsp; Rochester, MI</div>
       </div>
     </div>
+    <div class="rule-in d2 bar"></div>
+    <p class="rise d2 lead">
+      I am always open to discussing new research collaborations, speaking
+      opportunities, or consulting work regarding AI safety and system security.
+    </p>
   </div>
-</BaseLayout>
+
+  <section class="block">
+    <div class="mono mono-strong sect">Direct</div>
+    <dl class="rows">
+      <div class="row row-email">
+        <dt class="mono">Email</dt>
+        <dd>
+          <img
+            class="email-img"
+            src="/images/email.png"
+            width="242"
+            height="39"
+            alt="Email address: anyiliu at oakland dot edu"
+          />
+        </dd>
+      </div>
+      <div class="row">
+        <dt class="mono">Office</dt>
+        <dd>
+          526 Engineering Center<br />
+          2200 N. Squirrel Road<br />
+          Rochester, MI 48309-4478
+        </dd>
+      </div>
+      <div class="row">
+        <dt class="mono">Phone</dt>
+        <dd><a href="tel:+12483702137">+1 248 370 2137</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="block">
+    <div class="mono mono-strong sect">Elsewhere</div>
+    <ul class="links">
+      {
+        SOCIAL.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label}
+            </a>
+            <span class="note">{s.note}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block last">
+    <div class="mono mono-strong sect">Prospective students</div>
+    <div class="prose">
+      <p>
+        I supervise students working on AI security, autonomous-systems security
+        and digital forensics. If you are writing about a position, say which of
+        the <a href="/research">research programmes</a> you want to work on and why
+        — that tells me far more than a CV does.
+      </p>
+    </div>
+  </section>
+</InstrumentLayout>
 
 <style>
-  .contact-container {
-    max-width: 65ch;
+  .head {
+    padding: 46px var(--gutter) 0;
   }
-
-  h1 {
-    font-size: 2.5rem;
-    margin-bottom: var(--space-6);
-  }
-
-  .intro {
-    font-size: 1.25rem;
-    margin-bottom: var(--space-8);
-  }
-
-  .contact-details {
-    display: grid;
-    gap: var(--space-8);
-  }
-
-  h3 {
-    font-size: 1rem;
-    color: var(--color-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: var(--space-2);
-  }
-
-  p, li {
-    font-size: 1.125rem;
-  }
-
-  .email-img {
-    height: 1.25em;
-    vertical-align: middle;
-    display: inline-block;
-  }
-
-  .social-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  .headrow {
     display: flex;
-    gap: var(--space-4);
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px 40px;
+  }
+  h1 {
+    font-size: var(--h-page);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+  }
+  .tagline {
+    text-align: right;
+    padding-bottom: 10px;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .sub {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .bar {
+    height: 3px;
+    background: var(--signal);
+    margin-top: 26px;
+  }
+  .lead {
+    margin: 28px 0 0;
+    font-family: var(--disp);
+    font-size: var(--h-lead);
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    line-height: 1.32;
+    max-width: 790px;
+  }
+
+  .block {
+    padding: 52px var(--gutter) 0;
+  }
+  .block.last {
+    padding-bottom: 56px;
+  }
+  .sect {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--signal);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+
+  .rows {
+    margin: 0;
+    max-width: 920px;
+  }
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  dt {
+    flex: 0 0 88px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--signal);
+  }
+  dd {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.6;
+  }
+  dd a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--hairline);
+  }
+  dd a:hover {
+    text-decoration-color: var(--signal);
+  }
+  /* a block-level replaced element has no text baseline, so this one row
+     centres instead of sitting ~6px above the label */
+  .row-email {
+    align-items: center;
+  }
+  /* sized from the file's own 242x39 so it never reflows the row */
+  .email-img {
+    height: 22px;
+    width: auto;
+    display: block;
+    vertical-align: middle;
+    mix-blend-mode: multiply;
+  }
+
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 920px;
+  }
+  .links li {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .links a {
+    flex: 0 0 200px;
+    font-family: var(--disp);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .links .note {
+    flex: 1 1 auto;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .prose {
+    max-width: 800px;
+  }
+  .prose p {
+    margin: 0;
+    font-size: 17.5px;
+    line-height: 1.62;
+  }
+  .prose a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--hairline);
+  }
+  .prose a:hover {
+    text-decoration-color: var(--signal);
+  }
+
+  /* Readability floor. Keyed to touch as well as width: a 1024px iPad is a
+     large viewport held at reading distance, so the 11px data voice needs the
+     same lift there as on a phone. */
+  @media (max-width: 760px), (pointer: coarse) {
+    .sect,
+    dt {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .headrow {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .tagline {
+      text-align: left;
+      padding-bottom: 0;
+    }
+    .row,
+    .links li {
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+    dt {
+      flex: 0 0 auto;
+    }
+    dd {
+      flex: 1 1 100%;
+      font-size: 16px;
+    }
+    .links a {
+      flex: 0 0 auto;
+    }
+    .links .note {
+      flex: 1 1 100%;
+    }
+    .prose p {
+      font-size: 16.5px;
+    }
   }
 </style>
