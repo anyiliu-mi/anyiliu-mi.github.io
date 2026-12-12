@@ -117,25 +117,28 @@ const AREAS = [
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 40px;
+    flex-wrap: wrap;
+    gap: 14px 40px;
   }
   h1 {
-    font-size: 76px;
+    font-size: var(--h-page);
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 0.92;
   }
+  /* shrinkable, so the tagline wraps inside itself instead of pushing the
+     row past the viewport the way the old nowrap did at 1024px */
   .tagline {
     text-align: right;
     padding-bottom: 10px;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    min-width: 0;
   }
   .sub {
     font-size: 14px;
     line-height: 1.5;
     color: var(--muted);
     margin-top: 8px;
-    white-space: nowrap;
   }
   .bar {
     height: 3px;
@@ -145,7 +148,7 @@ const AREAS = [
   .lead {
     margin: 28px 0 0;
     font-family: var(--disp);
-    font-size: 25px;
+    font-size: var(--h-lead);
     font-weight: 500;
     letter-spacing: -0.018em;
     line-height: 1.32;
@@ -167,13 +170,14 @@ const AREAS = [
     margin-bottom: 20px;
   }
 
+  /* auto-fit means the track count follows the space available at any width,
+     so there is no breakpoint between "three columns" and "one column" where
+     the tracks get crushed to 170px */
   .areas {
-    display: flex;
-    gap: 44px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 26px 44px;
     max-width: 980px;
-  }
-  .area {
-    flex: 1 1 0;
   }
   .ahead {
     font-family: var(--disp);
@@ -240,40 +244,49 @@ const AREAS = [
     text-decoration-color: var(--signal);
   }
 
-  @media (max-width: 900px) {
-    .areas {
-      flex-direction: column;
-      gap: 22px;
+  /* Readability floor. Keyed to touch as well as width: a 1024px iPad is a
+     large viewport held at reading distance, so the 10-11px data voice needs
+     the same lift there as on a phone. */
+  @media (max-width: 760px), (pointer: coarse) {
+    .sect {
+      font-size: 12px;
+    }
+    .code {
+      font-size: 12px;
+    }
+    .level {
+      font-size: 11.5px;
     }
   }
 
   @media (max-width: 760px) {
-    h1 {
-      font-size: 46px;
-    }
     .headrow {
       flex-direction: column;
       align-items: flex-start;
-      gap: 14px;
     }
     .tagline {
       text-align: left;
       padding-bottom: 0;
     }
-    .lead {
-      font-size: 20px;
-    }
     .courses li {
       flex-wrap: wrap;
       gap: 4px 16px;
     }
+    /* the mono columns go up a step on a phone, where 10-11px is unreadable */
     .code {
       flex: 0 0 auto;
+      font-size: 12px;
+    }
+    .level {
+      font-size: 11.5px;
     }
     .title {
       flex: 1 1 100%;
       order: 3;
-      font-size: 15px;
+      font-size: 15.5px;
+    }
+    .prose p {
+      font-size: 16.5px;
     }
   }
 </style>

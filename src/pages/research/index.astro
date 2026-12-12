@@ -69,10 +69,11 @@ import { projects } from "../../data/research-projects";
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 40px;
+    flex-wrap: wrap;
+    gap: 14px 40px;
   }
   h1 {
-    font-size: 76px;
+    font-size: var(--h-page);
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 0.92;
@@ -80,14 +81,14 @@ import { projects } from "../../data/research-projects";
   .tagline {
     text-align: right;
     padding-bottom: 10px;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    min-width: 0;
   }
   .sub {
     font-size: 14px;
     line-height: 1.5;
     color: var(--muted);
     margin-top: 8px;
-    white-space: nowrap;
   }
   .bar {
     height: 3px;
@@ -97,7 +98,7 @@ import { projects } from "../../data/research-projects";
   .lead {
     margin: 28px 0 0;
     font-family: var(--disp);
-    font-size: 25px;
+    font-size: var(--h-lead);
     font-weight: 500;
     letter-spacing: -0.018em;
     line-height: 1.32;
@@ -122,11 +123,9 @@ import { projects } from "../../data/research-projects";
     margin-bottom: 22px;
   }
   .alsorow {
-    display: flex;
-    gap: 44px;
-  }
-  .alsorow > div {
-    flex: 1 1 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px 44px;
   }
   .alsotitle {
     font-family: var(--disp);
@@ -152,25 +151,29 @@ import { projects } from "../../data/research-projects";
     padding-bottom: 4px;
   }
 
-  @media (max-width: 760px) {
-    h1 {
-      font-size: 46px;
+  /* Readability floor. Keyed to touch as well as width: a 1024px iPad is a
+     large viewport held at reading distance, so the 10-11px data voice needs
+     the same lift there as on a phone. */
+  @media (max-width: 760px), (pointer: coarse) {
+    .sect {
+      font-size: 12px;
     }
+    .pubs-link a {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 760px) {
     .headrow {
       flex-direction: column;
       align-items: flex-start;
-      gap: 14px;
     }
     .tagline {
       text-align: left;
       padding-bottom: 0;
     }
-    .lead {
-      font-size: 20px;
-    }
-    .alsorow {
-      flex-direction: column;
-      gap: 26px;
+    .alsodesc {
+      font-size: 15px;
     }
   }
 </style>
