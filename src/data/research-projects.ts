@@ -39,7 +39,7 @@ export const projects: Project[] = [
     video: "/media/v-aeromind.mp4",
     poster: "/media/p-aeromind.jpg",
     caption: "logged PX4/Gazebo SITL · the shared store drawn above the world it describes",
-    badge: "24 s &nbsp;·&nbsp; loop",
+    badge: "22.5 s &nbsp;·&nbsp; loop",
     desc:
       "An LLM-driven fleet does not coordinate by talking to itself. It coordinates " +
       "through a typed shared store that every agent reads and treats as fact — and " +
