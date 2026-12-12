@@ -63,14 +63,6 @@ export const projects: Project[] = [
         authors: `I. Odat, ${ME}, Y. Qiang, Y. Li`,
       },
       {
-        venue: "RAID",
-        year: "2026",
-        title:
-          "Memory as a Control-Plane Attack Surface: Poisoning LLM-Based Multi-Agent Systems",
-        authors: `I. Odat, ${ME}`,
-        note: "under review",
-      },
-      {
         venue: "ACM/IEEE",
         year: "SEC 2023",
         title:
