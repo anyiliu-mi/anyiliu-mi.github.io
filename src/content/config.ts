@@ -1,3 +1,7 @@
+/**
+ * The `projects` collection is rendered only by /v1, the archived previous
+ * homepage. Nothing in the current design reads it.
+ */
 import { defineCollection, z } from 'astro:content';
 
 const projects = defineCollection({
@@ -18,15 +22,4 @@ const projects = defineCollection({
     }),
 });
 
-const writing = defineCollection({
-    type: 'content',
-    schema: z.object({
-        title: z.string(),
-        date: z.date(),
-        summary: z.string(),
-        tags: z.array(z.string()).optional(),
-        featured: z.boolean().default(false),
-    }),
-});
-
-export const collections = { projects, writing };
+export const collections = { projects };
