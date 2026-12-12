@@ -11,6 +11,8 @@
  * The previous homepage is archived at /v1 and tagged v1 in git.
  */
 import InstrumentLayout from "../layouts/InstrumentLayout.astro";
+import FilmFigure from "../components/FilmFigure.astro";
+import { fieldFlight } from "../data/research-projects";
 import news from "../data/news.json";
 
 const SELECTED = [
@@ -152,6 +154,14 @@ const recent = [...news].reverse();
         ))
       }
     </ol>
+  </section>
+
+  <section class="block">
+    <div class="sectrow">
+      <div class="mono mono-strong sect">In the field</div>
+      <a class="mono more" href="/research">The programme it belongs to &rarr;</a>
+    </div>
+    <FilmFigure film={fieldFlight} />
   </section>
 
   <details class="block visitors">

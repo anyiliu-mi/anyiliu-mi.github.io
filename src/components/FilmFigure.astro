@@ -1,0 +1,204 @@
+---
+/**
+ * One film, with its caption bar.
+ *
+ * Shared by /research (where a programme may show several) and the homepage
+ * (which shows the field flight), so the playback rules live in one place
+ * rather than being restated per page.
+ *
+ * Lazy and poster-backed, and only playing while on screen — a film the
+ * visitor cannot see is a decoder running for nothing.
+ *
+ * A film carrying a score still starts muted, because sound nobody asked for
+ * is worse than no sound, and offers a toggle instead. Muted is also the only
+ * state a browser will autoplay, so the un-mute necessarily happens inside a
+ * user gesture, which is exactly when it is allowed.
+ */
+import type { Film } from "../data/research-projects";
+
+interface Props {
+  film: Film;
+}
+const { film } = Astro.props;
+---
+
+<figure>
+  <video
+    src={film.src}
+    poster={film.poster}
+    loop
+    muted
+    playsinline
+    preload="none"
+    data-autoplay-in-view
+    aria-label={film.caption}></video>
+  <figcaption>
+    <span class="cap">{film.caption}</span>
+    <span class="tail">
+      {
+        film.sound && (
+          <button type="button" class="sound" data-sound-toggle aria-pressed="false">
+            <span class="dot" aria-hidden="true" />
+            <span class="slabel">Sound off</span>
+          </button>
+        )
+      }
+      <span class="badge" set:html={film.badge} />
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  figure {
+    margin: 0;
+    border: 1px solid var(--hairline);
+    background: var(--ink);
+  }
+  /* two films in one programme read as a pair, not as two sections */
+  figure + figure {
+    margin-top: 16px;
+  }
+  video {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 9px 14px;
+    border-top: 1px solid var(--hairline-dark);
+  }
+  .cap {
+    min-width: 0;
+  }
+  .tail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 0 0 auto;
+  }
+  .badge {
+    color: var(--signal-dark);
+    flex: 0 0 auto;
+  }
+
+  /* The toggle borrows the caption bar's own voice rather than introducing a
+     control style the rest of the site does not have. */
+  .sound {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 5px 9px;
+    background: transparent;
+    border: 1px solid var(--hairline-dark);
+    color: var(--on-ink);
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+  }
+  .sound:hover {
+    color: var(--paper);
+    border-color: var(--on-ink);
+  }
+  .sound .dot {
+    width: 7px;
+    height: 7px;
+    background: var(--on-ink);
+    flex: 0 0 auto;
+  }
+  .sound[aria-pressed="true"] {
+    color: var(--paper);
+    border-color: var(--signal-dark);
+  }
+  .sound[aria-pressed="true"] .dot {
+    background: var(--signal-dark);
+  }
+
+  @media (max-width: 760px), (pointer: coarse) {
+    figcaption,
+    .badge {
+      font-size: 11.5px;
+    }
+    /* a real tap target, like the nav and topbar links get */
+    .sound {
+      min-height: 44px;
+      padding: 0 12px;
+    }
+  }
+
+  /* under reduced motion the film itself is hidden by the global rule, so a
+     control for its sound would point at nothing */
+  @media (prefers-reduced-motion: reduce) {
+    .sound {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    figcaption {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+    }
+  }
+</style>
+
+<script>
+  // Start each film only while it is on screen, and stop it when it leaves.
+  // Honour the visitor's reduced-motion setting: the CSS hides the video
+  // entirely there, so there is nothing to play.
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = Array.from(
+    document.querySelectorAll<HTMLVideoElement>("video[data-autoplay-in-view]")
+  );
+
+  if (!reduced && vids.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            if (v.preload === "none") v.preload = "auto";
+            v.play().catch(() => {
+              /* a blocked autoplay just leaves the poster up */
+            });
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: "100px 0px", threshold: 0.25 }
+    );
+    vids.forEach((v) => io.observe(v));
+  }
+
+  // Sound toggle. The video stays muted until the visitor asks for audio --
+  // which also means the un-mute happens inside a user gesture, so the browser
+  // allows it.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-sound-toggle]")) {
+    const vid = btn.closest("figure")?.querySelector("video");
+    const label = btn.querySelector(".slabel");
+    if (!vid || !label) continue;
+
+    btn.addEventListener("click", () => {
+      vid.muted = !vid.muted;
+      btn.setAttribute("aria-pressed", String(!vid.muted));
+      label.textContent = vid.muted ? "Sound off" : "Sound on";
+      if (!vid.muted && vid.paused) vid.play().catch(() => {});
+    });
+  }
+</script>

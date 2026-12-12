@@ -41,6 +41,18 @@ export interface Project {
 
 const ME = '<strong class="me">A. Liu</strong>';
 
+/**
+ * The field flight. Declared on its own because the homepage shows it too, and
+ * one film shown in two places should be one object, not two that drift.
+ */
+export const fieldFlight: Film = {
+  src: "/media/v-flight.mp4",
+  poster: "/media/p-flight.jpg",
+  caption: "the airframe the attack is written against · Rochester, Sept 2025",
+  badge: "Field &nbsp;·&nbsp; 22.5 s",
+  sound: true,
+};
+
 export const projects: Project[] = [
   {
     idx: "01",
@@ -48,13 +60,7 @@ export const projects: Project[] = [
     funder: "NASA #80NSSC20M0124",
     title: "Poisoning the shared-memory control plane of an LLM-driven UAV fleet",
     films: [
-      {
-        src: "/media/v-flight.mp4",
-        poster: "/media/p-flight.jpg",
-        caption: "the airframe the attack is written against · Rochester, Sept 2025",
-        badge: "Field &nbsp;·&nbsp; 22.5 s",
-        sound: true,
-      },
+      fieldFlight,
       {
         src: "/media/v-aeromind.mp4",
         poster: "/media/p-aeromind.jpg",
