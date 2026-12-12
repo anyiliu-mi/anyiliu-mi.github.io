@@ -1,69 +1,279 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+/**
+ * Teaching, in the "Instrument" design.
+ *
+ * Same row grammar as /publications: a mono identifier in the left column, the
+ * title in the display face, a muted qualifier on the right. Courses are listed
+ * in catalogue order; the level shown is the one the previous page stated, and
+ * courses it did not label are left unlabelled rather than inferred from their
+ * number.
+ */
+import InstrumentLayout from "../layouts/InstrumentLayout.astro";
+
+interface Course {
+  code: string;
+  title: string;
+  level?: string;
+}
+
+const COURSES: Course[] = [
+  { code: "CSI 1320", title: "Introduction to Python Programming and Unix", level: "Undergraduate" },
+  { code: "CSI 1420", title: "Introduction to C Programming and Unix" },
+  { code: "CSI 2470", title: "Introduction to Computer Networks" },
+  { code: "CSI 4480", title: "Information Security Practice", level: "Undergraduate" },
+  { code: "CSI 4500", title: "Fundamentals of Operating Systems", level: "Undergraduate" },
+  { code: "CSI 4600", title: "Network Security", level: "Graduate" },
+  { code: "CSI 5480", title: "Information Security Practice", level: "Graduate" },
+  { code: "CSI 5500", title: "Fundamentals of Operating Systems", level: "Graduate" },
+  { code: "CSI 5600", title: "Network Security", level: "Graduate" },
+  { code: "CSI 5900", title: "Software Security", level: "Graduate" },
+  { code: "CSI 6600", title: "Network Security", level: "Graduate" },
+  { code: "CSI 8999", title: "PhD Dissertation", level: "Ph.D." },
+];
+
+// counted from the list, so adding a course updates the header on its own
+const COUNT = COURSES.length;
+
+const AREAS = [
+  {
+    head: "Network Security",
+    body: "CSI 4600, 5600, 6600. Protocol attacks and defences, intrusion detection, traffic analysis.",
+  },
+  {
+    head: "Operating Systems",
+    body: "CSI 4500, 5500. Concurrency, memory, scheduling, and the boundaries the kernel is meant to hold.",
+  },
+  {
+    head: "Secure Coding",
+    body: "CSI 4480, 5480, 5900. Hands-on practice: writing software that survives contact with an adversary.",
+  },
+];
 ---
 
-<BaseLayout title="Teaching - Anyi Liu">
-  <div class="teaching-container">
-    <h1>Teaching Activities</h1>
-    
-    <p class="intro">
-      I teach courses on Network Security, Operating Systems, and Secure Coding. My goal is to equip students with both the theoretical foundations and practical skills needed to secure modern computing infrastructure.
+<InstrumentLayout title="Teaching — Anyi Liu" current="Teaching">
+  <div class="head">
+    <div class="headrow">
+      <h1 class="rise">Teaching</h1>
+      <div class="rise d1 tagline">
+        <div class="mono mono-strong sig">{COUNT} courses</div>
+        <div class="sub">Undergraduate &nbsp;·&nbsp; Graduate &nbsp;·&nbsp; Doctoral</div>
+      </div>
+    </div>
+    <div class="rule-in d2 bar"></div>
+    <p class="rise d2 lead">
+      I teach Network Security, Operating Systems and Secure Coding. The aim is that
+      students leave with both the theory and the hands they need to secure real
+      infrastructure — not one without the other.
     </p>
-
-    <section class="courses">
-      <h2>Courses</h2>
-      <ul>
-        <li><strong>CSI 1320</strong> - Introduction to Python Programming and Unix (Undergraduate-level)</li>
-        <li><strong>CSI 1420</strong> - Introduction to C Programming and Unix</li>
-        <li><strong>CSI 2470</strong> - Introduction to Computer Networks</li>
-        <li><strong>CSI 4500</strong> - Fundamentals of Operating Systems (Undergraduate-level)</li>
-        <li><strong>CSI 4600</strong> - Network Security (Graduate-level)</li>
-        <li><strong>CSI 4480</strong> - Information Security Practice (Undergraduate-level)</li>
-        <li><strong>CSI 5480</strong> - Information Security Practice (Graduate-level)</li>
-        <li><strong>CSI 5500</strong> - Fundamentals of Operating Systems (Graduate-level)</li>
-        <li><strong>CSI 5600</strong> - Network Security (Graduate-level)</li>
-        <li><strong>CSI 5900</strong> - Software Security (Graduate-level)</li>
-        <li><strong>CSI 6600</strong> - Network Security (Graduate-level)</li>
-        <li><strong>CSI 8999</strong> - PhD Dissertation (Ph.D.-level)</li>
-      </ul>
-    </section>
   </div>
-</BaseLayout>
+
+  <section class="block">
+    <div class="mono mono-strong sect">Areas</div>
+    <div class="areas">
+      {
+        AREAS.map((a) => (
+          <div class="area">
+            <div class="ahead">{a.head}</div>
+            <div class="abody">{a.body}</div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="mono mono-strong sect">Courses taught</div>
+    <ol class="courses">
+      {
+        COURSES.map((c) => (
+          <li>
+            <span class="code mono">{c.code}</span>
+            <span class="title">{c.title}</span>
+            {c.level && <span class="level mono">{c.level}</span>}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="block last">
+    <div class="mono mono-strong sect">Students</div>
+    <div class="prose">
+      <p>
+        I supervise doctoral and master's students working on AI security,
+        autonomous-systems security, and digital forensics. If the
+        <a href="/research">research programmes</a> are the kind of problem you want to
+        spend years on, <a href="/contact">get in touch</a> — tell me which one and why.
+      </p>
+    </div>
+  </section>
+</InstrumentLayout>
 
 <style>
-  .teaching-container {
-    max-width: 65ch;
+  .head {
+    padding: 46px var(--gutter) 0;
   }
-  
+  .headrow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
   h1 {
-    font-size: 2.5rem;
-    margin-bottom: var(--space-6);
+    font-size: 76px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+  }
+  .tagline {
+    text-align: right;
+    padding-bottom: 10px;
+    flex: 0 0 auto;
+  }
+  .sub {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 8px;
+    white-space: nowrap;
+  }
+  .bar {
+    height: 3px;
+    background: var(--signal);
+    margin-top: 26px;
+  }
+  .lead {
+    margin: 28px 0 0;
+    font-family: var(--disp);
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    line-height: 1.32;
+    max-width: 790px;
   }
 
-  .intro {
-    font-size: 1.125rem;
-    line-height: 1.6;
-    margin-bottom: var(--space-8);
-    color: var(--color-text);
+  .block {
+    padding: 52px var(--gutter) 0;
+  }
+  .block.last {
+    padding-bottom: 56px;
+  }
+  .sect {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--signal);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
   }
 
-  h2 {
-    font-size: 1.5rem;
-    margin-top: var(--space-8);
-    margin-bottom: var(--space-4);
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: var(--space-2);
+  .areas {
+    display: flex;
+    gap: 44px;
+    max-width: 980px;
+  }
+  .area {
+    flex: 1 1 0;
+  }
+  .ahead {
+    font-family: var(--disp);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    margin-bottom: 7px;
+  }
+  .abody {
+    font-size: 14.5px;
+    line-height: 1.56;
+    color: var(--muted);
   }
 
-  ul {
-    list-style: disc outside;
-    margin-left: var(--space-4);
-    margin-bottom: var(--space-4);
+  .courses {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 920px;
+  }
+  .courses li {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .code {
+    flex: 0 0 88px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--signal);
+  }
+  .title {
+    flex: 1 1 auto;
+    font-family: var(--disp);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+  .level {
+    flex: 0 0 auto;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
   }
 
-  li {
-    margin-bottom: var(--space-2);
-    line-height: 1.6;
-    color: var(--color-text);
+  .prose {
+    max-width: 800px;
+  }
+  .prose p {
+    margin: 0;
+    font-size: 17.5px;
+    line-height: 1.62;
+  }
+  .prose a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--hairline);
+  }
+  .prose a:hover {
+    text-decoration-color: var(--signal);
+  }
+
+  @media (max-width: 900px) {
+    .areas {
+      flex-direction: column;
+      gap: 22px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    h1 {
+      font-size: 46px;
+    }
+    .headrow {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .tagline {
+      text-align: left;
+      padding-bottom: 0;
+    }
+    .lead {
+      font-size: 20px;
+    }
+    .courses li {
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
+    .code {
+      flex: 0 0 auto;
+    }
+    .title {
+      flex: 1 1 100%;
+      order: 3;
+      font-size: 15px;
+    }
   }
 </style>
