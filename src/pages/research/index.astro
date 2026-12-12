@@ -1,159 +1,176 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectGrid from '../../components/ProjectGrid.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import SectionHeader from '../../components/SectionHeader.astro';
-import { getCollection } from 'astro:content';
-
-const allProjects = await getCollection('projects');
-const sortedProjects = allProjects.sort((a, b) => b.data.year - a.data.year);
+/**
+ * Research — the three active programmes, each with its film, a short
+ * description, and the papers it produced.
+ *
+ * The publication list and funding that previously lived on this page moved to
+ * /publications, which is the split the approved navigation calls for.
+ */
+import InstrumentLayout from "../../layouts/InstrumentLayout.astro";
+import ProjectBlock from "../../components/ProjectBlock.astro";
+import { projects } from "../../data/research-projects";
 ---
 
-<BaseLayout title="Research - Anyi Liu">
-  <div class="page-header">
-    <h1>Research Interests</h1>
+<InstrumentLayout title="Research — Anyi Liu" current="Research">
+  <div class="head">
+    <div class="headrow">
+      <h1 class="rise">Research</h1>
+      <div class="rise d1 tagline">
+        <div class="mono mono-strong sig">Three active programs</div>
+        <div class="sub">Attack &nbsp;·&nbsp; Defence &nbsp;·&nbsp; Forensic evidence</div>
+      </div>
+    </div>
+    <div class="rule-in d2 bar"></div>
+    <p class="rise d2 lead">
+      Autonomous fleets now act on text a language model produced. My group builds the
+      attacks that prove the control plane is reachable, the defences that close it, and
+      the forensic record that shows which of the two happened.
+    </p>
   </div>
 
-  <section class="section">
-    <div class="prose">
-      <p>
-        Information security, artificial intellegence, Cloud, IoT, and distributed system security, intrusion detection and prevention, digital forensics, malware analysis and defense, steganography, and privacy.
-      </p>
-    </div>
-  </section>
+  {
+    projects.map((p, i) => (
+      <>
+        {i > 0 && <div class="divider" />}
+        <ProjectBlock project={p} />
+      </>
+    ))
+  }
 
-  <section class="section">
-    <SectionHeader title="Publications" href="#" linkText="" />
-    <div class="publications">
-      <div class="pub-category">
-        <h3>Journal</h3>
-        <ol>
-            <li>Shengmin Xu, Jianting Ning, Yingjiu Li, Guowen Xu, Xinyi Huang, Robert H. Deng, and <strong>Anyi Liu</strong>. Lightweight and Expressive Bilateral Access Control for Internet-of-Things in Cloud-Fog Computing. <em>IEEE Transactions on Dependable and Secure Computing</em>, 2020.</li>
-            <li>Yangguang Tian, Yingjiu Li, Robert H. Deng, Nan Li, Pengfei Wu, and <strong>Anyi Liu</strong>. A New Framework for Privacy-Preserving Biometric-Based Remote User Authentication. <em>Journal of Computer Security</em>. 2020.</li>
-            <li><strong>Anyi Liu</strong>, Huirong Fu, Yuan Hong, Jigang Liu, and Yingjiu Li. LiveForen: Ensuring Live Forensic Integrity in the Cloud. <em>IEEE Transactions on Information Forensics and Security</em>. Vol.14, No.10, 2019, pages 2749 - 2764.</li>
-            <li><strong>Anyi Liu</strong>, Ali Alqazzaz, Hua Ming, and Balakrishnan Dharmalingam. IoTVerif: Automatic Verification of SSL/TLS Certificate for IoT Applications. <em>IEEE Access</em>. 2019.</li>
-            <li><strong>Anyi Liu</strong>, Selena Haidar, Yuan Cheng, and Yingjiu Li. Confidential State Verification for the Delegated Cloud Jobs with Confidential Audit Log. <em>EAI Endorsed Transactions on Security and Safety</em>. 2019.</li>
-            <li><strong>Anyi Liu</strong>, Jim Chen, and Harry Wechsler. Real-time Timing Channel Detection in an Software-Defined Networking Virtual Environment. <em>Intelligent Information Management</em>. Vol.7 No.6, 2015.</li>
-            <li>Lingyu Wang, <strong>Anyi Liu</strong>, and Sushil Jajodia. Using Attack Graphs for Correlating, Hypothesizing, and Predicting Intrusion Alerts. <em>Computer Communications</em>. 2006.</li>
-            <li>Huiping Guo, Yingjiu Li, <strong>Anyi Liu</strong>, and Sushil Jajodia. A Fragile Watermarking Scheme for Detecting Malicious Modifications of Database Relations. <em>Information Sciences</em>. 2006.</li>
-        </ol>
+  <section class="also">
+    <div class="mono mono-strong sect">Also active</div>
+    <div class="alsorow">
+      <div>
+        <div class="alsotitle">Live forensic integrity for cloud infrastructure</div>
+        <div class="alsodesc">
+          Tamper-evident acquisition and transmission of evidence from systems you do not
+          control. <span class="ink">NSF #1723707 &nbsp;·&nbsp; NASA #NNX15AJ20H</span>
+        </div>
       </div>
-
-      <div class="pub-category">
-        <h3>Conference</h3>
-        <ol>
-            <li>Cooper Dean, Brian Almaguer, Tran Ngoc Bao Huynh, Zhihao Zhang, Huirong Fu, Xiaomei Zhang, Younghee Park, Darrin Hanna, Yao Qiang, <strong>Anyi Liu</strong>, Xiaoyan Sun, and Jun Dai. Beyond Access: Understanding How LLM Interaction Supports Security Reasoning in Code Analysis. <em>32nd ACM Conference on Intelligent User Interfaces (IUI 2027)</em>, Helsinki, Finland. 2027. To appear.</li>
-            <li>Ibrahim Odat, <strong>Anyi Liu</strong>, Yao Qiang, and Yingjiu Li. AeroMind: Poisoning the Shared-Memory Control Plane of an LLM-Driven Multi-UAV System. <em>22nd ACM ASIA Conference on Computer and Communications Security (AsiaCCS 2027)</em>. 2027. To appear.</li>
-            <li>Ibrahim Odat, Hamzeh Tawayha, and <strong>Anyi Liu</strong>. When Memory Hurts: Amplifying Mission-Channel Attacks in LLM-Driven UAV Agents. <em>25th IEEE International Conference on Machine Learning and Applications (ICMLA 2026)</em>. 2026.</li>
-            <li>Muhammad Anas Raza, Mohammad Wardat, <strong>Anyi Liu</strong>. DeepTrAnS: Mixer-based Unsupervised Time Series Anomaly Detection for Servers. <em>5th Intelligent Cybersecurity Conference (ICSC 2025)</em>. 2025.</li>
-            <li>Balakrishnan Dharmalingam, Brett Piggott, Guohuan Feng, Rajdeep Mukherjee, and <strong>Anyi Liu</strong>. Areo-LLM: A Distributed Framework for Secure UAV Communication and Intelligent Decision-Making. <em>IEEE ICCCN’24</em>. 2024.</li>
-            <li><strong>Anyi Liu</strong>, Bruce R. Maxim, Xiaohong Yuan, and Yuan Cheng. Exploring Cybersecurity Hands-on Labs in Pervasive Computing. <em>ASEE’24</em>. 2024.</li>
-            <li>Brett Piggott, Siddhant Patil, Guohuan Feng, Ibrahim Odat, Rajdeep Mukherjee, Balakrishnan Dharmalingam, and <strong>Anyi Liu</strong>. Net-GPT: A LLM-Empowered Man-in-the-Middle Chatbot for Unmanned Aerial Vehicle. <em>8th ACM/IEEE Symposium on Edge Computing</em>. 2023.</li>
-            <li>Balakrishnan Dharmalingam, <strong>Anyi Liu</strong>, Subra Ganesan, and Sankardas Roy. FineObfuscator: Defeating Reverse Engineering Attacks with Context-sensitive and Cost-efficient Obfuscation for Android Apps. <em>IEEE International Conference on Electro/Information Technology (EIT’22)</em>. 2022.</li>
-            <li><strong>Anyi Liu</strong> and Guangzhi Qu. H-Verifier: Verifying Confidential System State with Delegated Sandboxes. <em>Science of Cyber Security (SciSec’18)</em>. 2018.</li>
-            <li><strong>Anyi Liu</strong>, Dong Han, and Huirong Fu. ReScuE: A Cloud-based System for Cybersecurity Education and Training. <em>CISSE’18</em>. 2018.</li>
-            <li>Khalid Alghamdi, Ali Alqazzaz, <strong>Anyi Liu</strong>, and Hua Ming. IoTVerif: An Automated Tool to Verify SSL/TLS Certificate Validation in Android MQTT Client Applications. <em>8th ACM Conference on Data and Application Security and Privacy (CODASPY’18)</em>. 2018.</li>
-            <li>Ali Alshehri, Hani Alshahrani, Abdulrahman Alzahrani, Raed Alharthi, Huirong Fu, <strong>Anyi Liu</strong>, and Ye Zhu. DOPA: Detecting Open Ports in Android OS. <em>IEEE Conference on Communications and Network Security (CNS’18)</em>. 2018.</li>
-            <li>Raed Alharthi, Abdelnasser Banihani, Abdulrahman Alzahrani, Ali Alshehri, Hani Alshahrani, Huirong Fu, <strong>Anyi Liu</strong>, and Ye Zhu. Location Privacy Challenges in Spatial Crowdsourcing. <em>IEEE EIT’18</em>. 2018.</li>
-            <li>Abdulrahman Alzahrani, Ali Alshehri, Hani Alshahrani, Raed Alharthi, Huirong Fu, <strong>Anyi Liu</strong>, and Ye Zhu. RanDroid: Structural Similarity Approach for Detecting Ransomware Applications in Android Platform. <em>IEEE EIT’18</em>. 2018.</li>
-            <li><strong>Anyi Liu</strong> and Huirong Fu. Fast Tamper Detection for Hierarchical Data in Live Cloud Forensics. <em>IEEE EIT’18</em>. 2018.</li>
-            <li>Xiaohong Yuan, Kenneth Williams, Scott McCrickard, Charles Hardnett, Litany H. Lineberry, Kelvin Bryant, Jinsheng Xu, Albert Esterline, <strong>Anyi Liu</strong>, Selvarajah Mohanarajah, and Rachel Rutledge. Teaching Mobile Computing and Mobile Security. <em>IEEE Frontiers in Education Conference (FIE 2016)</em>. 2016.</li>
-            <li><strong>Anyi Liu</strong>, Jigang Liu, and Tetsutaro Uehara. Secure Streaming Forensic Data Transmission for Trusted Cloud. <em>2nd International Workshop on Security and Forensics in Communication Systems (SFCS’14)</em>. 2014.</li>
-            <li><strong>Anyi Liu</strong>, Jim X. Chen, and Harry Wechsler. Real-Time Covert Timing Channel Detection in Networked Virtual Environments. <em>9th IFIP International Conference on Digital Forensics</em>. 2013.</li>
-            <li>Rajeshwar Katipally, Li Yang, and <strong>Anyi Liu</strong>. Attacker Behavior Analysis in Multi-stage Attack Detection System. <em>7th Annual Cyber Security and Information Intelligence Research Workshop (CSIIRW’11)</em>. 2011.</li>
-            <li><strong>Anyi Liu</strong>, Jim X. Chen, and Li Yang. Real-Time Detection of Covert Channels in Highly Virtualized Environments. <em>5th IFIP International Conference on Critical Infrastructure Protection</em>. 2011.</li>
-            <li><strong>Anyi Liu</strong>, Yi Yuan, Duminda Wijesekera, and Angelos Stavrou. SQLProb: A Proxy-based Architecture towards Preventing SQL Injection Attacks. <em>ACM Symposium on Applied Computing (SAC’09)</em>. 2009.</li>
-            <li>Lingyu Wang, <strong>Anyi Liu</strong>, and Sushil Jajodia. An Efficient and Unified Approach to Correlating, Hypothesizing, and Predicting Intrusion Alerts. <em>10th European Symposium on Research in Computer Security (ESORICS 2005)</em>. 2005.</li>
-        </ol>
-      </div>
-
-      <div class="pub-category">
-        <h3>Book Chapter</h3>
-        <ol>
-            <li><strong>Anyi Liu</strong>, Huirong Fu, and Yingjiu Li. Secure and Trustworthy Forensic Data Acquisition and Transmission in a Cloud Infrastructure. <em>World Scientific Reference on Innovation</em>. World Scientific, 2018.</li>
-        </ol>
+      <div>
+        <div class="alsotitle">Cybersecurity capacity in pervasive computing</div>
+        <div class="alsodesc">
+          Hands-on labs, REU cohorts, GenCyber teacher training, and the DHS/NSA CAE-CD
+          designation. <span class="ink">2016 — 2023</span>
+        </div>
       </div>
     </div>
+    <p class="pubs-link">
+      <a class="mono mono-strong sig" href="/publications">All publications &amp; funding &rarr;</a>
+    </p>
   </section>
-
-  <section class="section">
-    <SectionHeader title="Grants & Scholarships" href="#" linkText="" />
-    <ul class="grants">
-      <li><strong>Enhancing AI Accountability and Security in Industrial Autonomous Systems through Advanced Forensics.</strong> MSU Innovation Center ADVANCE Grant. 2024 - 2025. Role: PI.</li>
-      <li><strong>Yoda: Building Personalized Educational Experience with AIGC and LLMs.</strong> Oakland University URC. Summer 2024. Role: PI.</li>
-      <li><strong>Reinforcing Resource-Constrained UAV with High-performance and Scalable LLM Cohorts.</strong> NASA grant #80NSSC20M0124. 2024 - 2025. Role: PI.</li>
-      <li><strong>Building Cybersecurity Capacity in Pervasive Computing.</strong> NSF Award#1723707. 2016 - 2019. Role: PI.</li>
-      <li><strong>Cyber Threat Intelligence Sharing and Correlation against Advanced Cyber Intrusions.</strong> NASA grant #NNX15AJ20H. 2017 - 2020. Role: PI.</li>
-      <li><strong>DHS/NSA CAE-CD 4Y Center.</strong> 2018 - 2023 designation. Role: Co-PI.</li>
-      <li><strong>NSF/NSA GenCyber Teacher’s camp.</strong> 2018. Role: Instructor.</li>
-      <li><strong>NSF REU programs.</strong> 2019 - 2022. Role: Co-PI.</li>
-    </ul>
-  </section>
-
-  <section class="section projects-section-spacing">
-    <SectionHeader title="Projects" href="/research/projects" linkText="" />
-    <ProjectGrid>
-      {sortedProjects.map((project) => (
-        <ProjectCard
-          title={project.data.title}
-          summary={project.data.summary}
-          year={project.data.year}
-          category={project.data.category}
-          slug={project.slug}
-          tags={project.data.tags}
-        />
-      ))}
-    </ProjectGrid>
-  </section>
-</BaseLayout>
+</InstrumentLayout>
 
 <style>
-  .page-header {
-    margin-bottom: var(--space-8);
+  .head {
+    padding: 46px var(--gutter) 0;
   }
-
+  .headrow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
   h1 {
-    font-size: 2.5rem;
-    margin-bottom: var(--space-2);
+    font-size: 76px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
   }
-
-  .publications {
-    font-size: 1rem;
-    color: var(--color-text);
+  .tagline {
+    text-align: right;
+    padding-bottom: 10px;
+    flex: 0 0 auto;
   }
-
-  .pub-category {
-    margin-bottom: var(--space-6);
-  }
-
-  .pub-category h3 {
-    font-size: 1.25rem;
-    margin-bottom: var(--space-4);
-    color: var(--color-text);
-  }
-
-  .publications ol {
-    padding-left: var(--space-4);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .publications li {
+  .sub {
+    font-size: 14px;
     line-height: 1.5;
+    color: var(--muted);
+    margin-top: 8px;
+    white-space: nowrap;
+  }
+  .bar {
+    height: 3px;
+    background: var(--signal);
+    margin-top: 26px;
+  }
+  .lead {
+    margin: 28px 0 0;
+    font-family: var(--disp);
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    line-height: 1.32;
+    max-width: 790px;
   }
 
-  .grants {
-    list-style: disc outside;
-    padding-left: var(--space-4);
+  .divider {
+    margin: 52px var(--gutter) 0;
+    height: 1px;
+    background: var(--hairline);
+  }
+
+  .also {
+    padding: 54px var(--gutter) 52px;
+  }
+  .sect {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--signal);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 22px;
+  }
+  .alsorow {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    font-size: 1rem;
-    color: var(--color-text);
+    gap: 44px;
+  }
+  .alsorow > div {
+    flex: 1 1 0;
+  }
+  .alsotitle {
+    font-family: var(--disp);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    margin-bottom: 7px;
+  }
+  .alsodesc {
+    font-size: 14.5px;
+    line-height: 1.56;
+    color: var(--muted);
+  }
+  .ink {
+    color: var(--ink);
+  }
+  .pubs-link {
+    margin: 34px 0 0;
+  }
+  .pubs-link a {
+    font-size: 11.5px;
+    border-bottom: 2px solid var(--signal);
+    padding-bottom: 4px;
   }
 
-  .projects-section-spacing {
-    margin-top: var(--space-8);
+  @media (max-width: 760px) {
+    h1 {
+      font-size: 46px;
+    }
+    .headrow {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .tagline {
+      text-align: left;
+      padding-bottom: 0;
+    }
+    .lead {
+      font-size: 20px;
+    }
+    .alsorow {
+      flex-direction: column;
+      gap: 26px;
+    }
   }
 </style>

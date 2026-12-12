@@ -1,0 +1,374 @@
+---
+/**
+ * The "Instrument" page chrome: ink topbar, portrait rail, news ticker, footer.
+ *
+ * Built as the layout the rest of the site will move onto, not as a one-off for
+ * this page — which is why the nav, ticker and footer read their content from
+ * props and src/data rather than being written into the markup.
+ */
+import "../styles/instrument.css";
+import news from "../data/news.json";
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: string;
+}
+
+const {
+  title,
+  description = "Anyi Liu — Associate Professor of Computer Science and Engineering at Oakland University. AI security, autonomous-systems security, and digital forensics.",
+  current = "",
+} = Astro.props;
+
+const nav = [
+  { label: "Home", href: "/" },
+  { label: "Research", href: "/research" },
+  { label: "Publications", href: "/publications" },
+  { label: "Teaching", href: "/teaching" },
+  { label: "Contact", href: "/contact" },
+];
+
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+/** "Nov 16, 2026" -> "2026.11"; anything unparseable falls back to the raw string. */
+function stamp(d: string): string {
+  const m = /^([A-Za-z]{3})[a-z]*\s+\d{1,2},\s*(\d{4})$/.exec(d.trim());
+  if (!m) return d;
+  const i = MONTHS.indexOf(m[1]);
+  return i < 0 ? d : `${m[2]}.${String(i + 1).padStart(2, "0")}`;
+}
+
+/** Marquee items are teasers; the full item lives on the homepage news list. */
+function headline(n: { text: string; short?: string }): string {
+  if (n.short) return n.short;
+  const t = n.text.replace(/\s+/g, " ").trim();
+  if (t.length <= 76) return t;
+  const cut = t.slice(0, 76);
+  return cut.slice(0, cut.lastIndexOf(" ")) + "…";
+}
+
+const ticker = [...news].reverse().slice(0, 4).map((n: any) => ({
+  stamp: stamp(n.date),
+  text: headline(n),
+}));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <title>{title}</title>
+  </head>
+
+  <body class="instrument">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <span class="mono">Oakland University &nbsp;/&nbsp; Dept. of Computer Science &amp; Engineering</span>
+      <span class="topbar-links mono">
+        <a href="/CV-Anyi-Liu.pdf">CV</a>
+        <a href="https://scholar.google.com/citations?user=KfveCmIAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a class="join" href="/contact">Join the lab &rarr;</a>
+      </span>
+    </header>
+
+    <div class="shell">
+      <aside class="rail">
+        <img
+          class="portrait rise"
+          src="/media/portrait-engraved.jpg"
+          width="560"
+          height="747"
+          alt="Anyi Liu"
+        />
+        <nav aria-label="Primary">
+          <ul class="navlist">
+            {nav.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  class:list={["mono", { on: l.label === current }]}
+                  aria-current={l.label === current ? "page" : undefined}
+                >
+                  <span class="tick-mark" aria-hidden="true"></span>{l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <address class="addr">
+          2200 N. Squirrel Road<br />Rochester, MI 48309<br />
+          <a href="tel:+12483702137">+1 248 370 2137</a>
+        </address>
+      </aside>
+
+      <main id="main" class="main"><slot /></main>
+    </div>
+
+    <div class="tickwrap">
+      <div class="ticklabel mono mono-strong">Recent</div>
+      <div class="tick">
+        {[0, 1].map((dup) => (
+          <div class="tickrun" aria-hidden={dup === 1 ? "true" : undefined}>
+            {ticker.map((n) => (
+              <span class="tickitem"><span class="stamp">{n.stamp}</span>&nbsp;&nbsp;{n.text}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <footer class="foot mono">
+      <span>Anyi Liu &nbsp;·&nbsp; Oakland University</span>
+      <span>2200 N. Squirrel Road, Rochester MI 48309</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+  .skip:focus {
+    left: 8px;
+    top: 8px;
+    z-index: 10;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 14px;
+  }
+
+  .topbar {
+    background: var(--ink);
+    color: var(--on-ink);
+    height: 40px;
+    padding: 0 var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex: 0 0 auto;
+  }
+  .topbar a {
+    color: var(--on-ink);
+  }
+  .topbar a:hover {
+    color: var(--paper);
+  }
+  .topbar .join {
+    color: var(--signal-dark);
+  }
+  .topbar-links {
+    display: flex;
+    gap: 24px;
+    flex: 0 0 auto;
+  }
+
+  .shell {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 auto;
+  }
+
+  .rail {
+    width: var(--rail);
+    flex: 0 0 var(--rail);
+    padding: 30px 28px 36px;
+    border-right: 1px solid var(--hairline);
+  }
+  .portrait {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 26px;
+  }
+
+  .navlist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .navlist li {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .navlist a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    font-size: 12px;
+  }
+  .navlist a.on {
+    color: var(--signal);
+    font-weight: 600;
+  }
+  .tick-mark {
+    width: 14px;
+    height: 2px;
+    background: transparent;
+    display: inline-block;
+  }
+  .navlist a.on .tick-mark {
+    background: var(--signal);
+  }
+
+  .addr {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-top: 30px;
+  }
+  .addr a {
+    color: var(--ink);
+  }
+
+  .main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .tickwrap {
+    background: var(--ink);
+    border-top: 3px solid var(--signal-dark);
+    overflow: hidden;
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .ticklabel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    background: var(--ink);
+    padding: 0 22px 0 var(--gutter);
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--hairline-dark);
+    color: var(--signal-dark);
+    font-size: 10.5px;
+  }
+  .tick {
+    display: flex;
+    width: 200%;
+    padding: 20px 0 20px 200px;
+    white-space: nowrap;
+    animation: inst-marquee 44s linear infinite;
+  }
+  .tickwrap:hover .tick {
+    animation-play-state: paused;
+  }
+  .tickrun {
+    display: flex;
+    gap: 64px;
+    flex: 0 0 50%;
+  }
+  .tickitem {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--paper);
+  }
+  .stamp {
+    color: var(--signal-dark);
+  }
+
+  .foot {
+    background: var(--ink);
+    color: var(--on-ink);
+    padding: 28px var(--gutter) 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid var(--hairline-dark);
+    flex: 0 0 auto;
+  }
+
+  /* ---- the rail becomes a header strip once there is no room beside it ---- */
+  @media (max-width: 900px) {
+    .instrument {
+      --gutter: 22px;
+    }
+    .shell {
+      flex-direction: column;
+    }
+    .rail {
+      width: auto;
+      flex: 0 0 auto;
+      border-right: 0;
+      border-bottom: 1px solid var(--hairline);
+      padding: 18px var(--gutter) 10px;
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 0 18px;
+      align-items: start;
+    }
+    .portrait {
+      margin-bottom: 0;
+      grid-row: span 2;
+    }
+    .navlist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 18px;
+      border-top: 0;
+    }
+    .navlist li {
+      border-bottom: 0;
+    }
+    .navlist a {
+      padding: 6px 0;
+    }
+    .tick-mark {
+      display: none;
+    }
+    .addr {
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    .topbar {
+      height: auto;
+      padding: 8px var(--gutter);
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+    .ticklabel {
+      padding: 0 14px 0 var(--gutter);
+    }
+    .tick {
+      padding-left: 150px;
+    }
+    .foot {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .topbar span:first-child {
+      display: none;
+    }
+  }
+</style>

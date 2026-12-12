@@ -1,0 +1,241 @@
+---
+/**
+ * One research programme: the film, a short description, and the papers.
+ *
+ * The video is lazy and poster-backed, and it only starts playing once it is
+ * actually on screen — three autoplaying films stacked down one page is three
+ * decoders running for content the visitor cannot see.
+ */
+import type { Project } from "../data/research-projects";
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<section class="project">
+  <div class="meta">
+    <span class="mono mono-strong sig">{p.idx} &nbsp;·&nbsp; {p.years}</span>
+    <span class="mono funder">{p.funder}</span>
+  </div>
+
+  <h2>{p.title}</h2>
+
+  <figure>
+    <video
+      src={p.video}
+      poster={p.poster}
+      loop
+      muted
+      playsinline
+      preload="none"
+      data-autoplay-in-view
+      aria-label={p.caption}
+    ></video>
+    <figcaption>
+      <span>{p.caption}</span>
+      <span class="badge" set:html={p.badge} />
+    </figcaption>
+  </figure>
+
+  <div class="cols">
+    <div class="blurb">
+      <p set:html={p.desc} />
+    </div>
+    <div class="papers">
+      <div class="mono mono-strong papers-head">Papers</div>
+      <ul>
+        {p.papers.map((paper) => (
+          <li>
+            <span class="venue mono">{paper.venue}<br />{paper.year}</span>
+            <span>
+              <a class="ptitle" href="/publications">{paper.title}</a>
+              <span class="authors">
+                <Fragment set:html={paper.authors} />
+                {paper.note && <span class="note"> &nbsp;·&nbsp; {paper.note}</span>}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .project {
+    padding: 52px var(--gutter) 0;
+  }
+
+  .meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 13px;
+  }
+  .funder {
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  h2 {
+    font-size: 36px;
+    margin: 0 0 22px;
+    max-width: 800px;
+  }
+
+  figure {
+    margin: 0;
+    border: 1px solid var(--hairline);
+    background: var(--ink);
+  }
+  video {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 9px 14px;
+    border-top: 1px solid var(--hairline-dark);
+  }
+  .badge {
+    color: var(--signal-dark);
+    flex: 0 0 auto;
+  }
+
+  .cols {
+    display: flex;
+    gap: 46px;
+    margin-top: 26px;
+  }
+  .blurb {
+    flex: 0 0 462px;
+  }
+  .blurb p {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.64;
+  }
+  .papers {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .papers-head {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 7px;
+  }
+  .papers ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .papers li {
+    display: flex;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .venue {
+    flex: 0 0 78px;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--signal);
+    padding-top: 3px;
+    line-height: 1.45;
+  }
+  .ptitle {
+    font-family: var(--disp);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.32;
+    display: block;
+  }
+  .authors {
+    display: block;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .note {
+    font-style: italic;
+  }
+
+  @media (max-width: 1100px) {
+    .cols {
+      flex-direction: column;
+      gap: 30px;
+    }
+    .blurb {
+      flex: 1 1 auto;
+    }
+    h2 {
+      font-size: 30px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .project {
+      padding-top: 38px;
+    }
+    h2 {
+      font-size: 25px;
+    }
+    .meta {
+      flex-direction: column;
+      gap: 4px;
+    }
+    figcaption {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+  }
+</style>
+
+<script>
+  // Start each film only while it is on screen, and stop it when it leaves.
+  // Honour the visitor's reduced-motion setting: the CSS hides the video
+  // entirely there, so there is nothing to play.
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vids = Array.from(
+    document.querySelectorAll<HTMLVideoElement>("video[data-autoplay-in-view]")
+  );
+
+  if (!reduced && vids.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            if (v.preload === "none") v.preload = "auto";
+            v.play().catch(() => {
+              /* a blocked autoplay just leaves the poster up */
+            });
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: "100px 0px", threshold: 0.25 }
+    );
+    vids.forEach((v) => io.observe(v));
+  }
+</script>

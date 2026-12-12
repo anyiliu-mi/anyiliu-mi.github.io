@@ -1,0 +1,165 @@
+/* Direction D, "Instrument" — the approved design language.
+ *
+ * Scoped under .instrument so pages still on the previous Playfair/Inter
+ * design keep working untouched while the site converts page by page.
+ *
+ * Rules that are not negotiable in this language, because they are what make
+ * it read as an instrument panel rather than a product page:
+ *   radius 0 everywhere · no shadows · no gradients · rules are hairlines
+ *   mono is always uppercase with open tracking · signal orange is an accent,
+ *   never a surface.
+ */
+
+.instrument {
+    --paper: #FAFAF7;
+    --ink: #0A0A0A;
+    --signal: #C2410C;
+    /* on paper */
+    --signal-dark: #F97316;
+    /* on ink */
+    --muted: #6B6B66;
+    --hairline: #DEDED6;
+    --hairline-dark: #2A2A28;
+    --on-ink: #A8A8A0;
+
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    --disp: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+
+    --rail: 300px;
+    --gutter: 56px;
+
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+}
+
+.instrument *,
+.instrument *::before,
+.instrument *::after {
+    box-sizing: border-box;
+    border-radius: 0;
+}
+
+.instrument a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.instrument a:hover {
+    color: var(--signal);
+}
+
+.instrument h1,
+.instrument h2,
+.instrument h3 {
+    font-family: var(--disp);
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* the data voice: identifiers, venues, counts, labels */
+.instrument .mono {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.instrument .mono-strong {
+    font-weight: 600;
+    letter-spacing: 0.14em;
+}
+
+.instrument .sig {
+    color: var(--signal);
+}
+
+.instrument .rule {
+    height: 1px;
+    background: var(--hairline);
+    border: 0;
+}
+
+.instrument strong {
+    font-weight: 600;
+}
+
+/* ---- motion -------------------------------------------------------------
+ * Three cues only: a rule that draws itself, content that rises once, and the
+ * news marquee. Everything else is static on purpose.
+ */
+@keyframes inst-rule {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes inst-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes inst-marquee {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.instrument .rule-in {
+    transform-origin: left;
+    animation: inst-rule 0.62s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.instrument .rise {
+    animation: inst-rise 0.5s cubic-bezier(0.2, 0, 0.2, 1) both;
+}
+
+.instrument .d1 {
+    animation-delay: 0.1s;
+}
+
+.instrument .d2 {
+    animation-delay: 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .instrument .rule-in,
+    .instrument .rise {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+
+    .instrument .tick {
+        animation: none;
+        width: auto;
+    }
+
+    /* a looping film is motion the visitor did not ask for */
+    .instrument video {
+        display: none;
+    }
+}
