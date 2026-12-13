@@ -4,9 +4,13 @@
  *
  * Same row grammar as /publications: a mono identifier in the left column, the
  * title in the display face, a muted qualifier on the right. Courses are listed
- * in catalogue order; the level shown is the one the previous page stated, and
- * courses it did not label are left unlabelled rather than inferred from their
- * number.
+ * in catalogue order. Courses the previous page did not label are left
+ * unlabelled rather than inferred from their number.
+ *
+ * CSI 4600 is an undergraduate course cross-listed with the graduate CSI 5600,
+ * which is why the same title appears at both levels. 4480/5480 and 4500/5500
+ * follow the same numbering pattern but are NOT marked as cross-listed, because
+ * that has not been confirmed -- do not infer it from the numbers.
  */
 import InstrumentLayout from "../layouts/InstrumentLayout.astro";
 
@@ -14,6 +18,8 @@ interface Course {
   code: string;
   title: string;
   level?: string;
+  /** the course this one is cross-listed with, where that is confirmed */
+  cross?: string;
 }
 
 const COURSES: Course[] = [
@@ -22,10 +28,10 @@ const COURSES: Course[] = [
   { code: "CSI 2470", title: "Introduction to Computer Networks" },
   { code: "CSI 4480", title: "Information Security Practice", level: "Undergraduate" },
   { code: "CSI 4500", title: "Fundamentals of Operating Systems", level: "Undergraduate" },
-  { code: "CSI 4600", title: "Network Security", level: "Graduate" },
+  { code: "CSI 4600", title: "Network Security", level: "Undergraduate", cross: "CSI 5600" },
   { code: "CSI 5480", title: "Information Security Practice", level: "Graduate" },
   { code: "CSI 5500", title: "Fundamentals of Operating Systems", level: "Graduate" },
-  { code: "CSI 5600", title: "Network Security", level: "Graduate" },
+  { code: "CSI 5600", title: "Network Security", level: "Graduate", cross: "CSI 4600" },
   { code: "CSI 5900", title: "Software Security", level: "Graduate" },
   { code: "CSI 6600", title: "Network Security", level: "Graduate" },
   { code: "CSI 8999", title: "PhD Dissertation", level: "Ph.D." },
@@ -89,7 +95,10 @@ const AREAS = [
         COURSES.map((c) => (
           <li>
             <span class="code mono">{c.code}</span>
-            <span class="title">{c.title}</span>
+            <span class="title">
+              {c.title}
+              {c.cross && <span class="cross mono">cross-listed with {c.cross}</span>}
+            </span>
             {c.level && <span class="level mono">{c.level}</span>}
           </li>
         ))
@@ -207,6 +216,14 @@ const AREAS = [
     gap: 20px;
     padding: 13px 0;
     border-bottom: 1px solid var(--hairline);
+  }
+  .cross {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
   .code {
     flex: 0 0 88px;

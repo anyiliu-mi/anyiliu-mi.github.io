@@ -16,9 +16,8 @@ export interface Paper {
 }
 
 /**
- * One film. A programme may show more than one: project 01 shows the aircraft
- * actually flying before it shows what the attack does to it in simulation,
- * because "this is a rendering" is the first thing a reader assumes otherwise.
+ * One film. `films` is a list because a programme may one day show more than
+ * one, but each currently shows exactly one.
  */
 export interface Film {
   src: string;
@@ -42,8 +41,9 @@ export interface Project {
 const ME = '<strong class="me">A. Liu</strong>';
 
 /**
- * The field flight. Declared on its own because the homepage shows it too, and
- * one film shown in two places should be one object, not two that drift.
+ * The field flight. It belongs to programme 01 but is shown only on the
+ * homepage: repeating it here put the same 22.5 seconds on screen twice for
+ * anyone who scrolled the homepage and then followed the link.
  */
 export const fieldFlight: Film = {
   src: "/media/v-flight.mp4",
@@ -60,7 +60,6 @@ export const projects: Project[] = [
     funder: "NASA #80NSSC20M0124",
     title: "Poisoning the shared-memory control plane of an LLM-driven UAV fleet",
     films: [
-      fieldFlight,
       {
         src: "/media/v-aeromind.mp4",
         poster: "/media/p-aeromind.jpg",
