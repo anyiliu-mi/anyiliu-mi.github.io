@@ -41,15 +41,21 @@ export interface Project {
 const ME = '<strong class="me">A. Liu</strong>';
 
 /**
- * The field flight. It belongs to programme 01 but is shown only on the
- * homepage: repeating it here put the same 22.5 seconds on screen twice for
- * anyone who scrolled the homepage and then followed the link.
+ * The homepage film: "Above the Ashes", a short animated piece about a rescue
+ * swarm that coordinates through one shared picture of the world — which is
+ * exactly the control plane programme 01 attacks and defends. Shown only on
+ * the homepage, not repeated on /research. It replaced the field flight of
+ * the lab's own airframe in December 2026.
+ *
+ * The file is 1280×660: the master was letterboxed to ~1.94:1 inside a 720p
+ * frame and the bars are cropped off rather than shipped, so FilmFigure takes
+ * its box ratio from the poster instead of assuming 16:9.
  */
-export const fieldFlight: Film = {
-  src: "/media/v-flight.mp4",
-  poster: "/media/p-flight.jpg",
-  caption: "the airframe the attack is written against · Rochester, Sept 2025",
-  badge: "Field &nbsp;·&nbsp; 22.5 s",
+export const homeFilm: Film = {
+  src: "/media/v-ashes.mp4",
+  poster: "/media/p-ashes.jpg",
+  caption: "Above the Ashes · a rescue swarm flying on one shared picture of the world",
+  badge: "Animation &nbsp;·&nbsp; 1:30",
   sound: true,
 };
 

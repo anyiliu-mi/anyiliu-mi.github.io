@@ -8,15 +8,16 @@
  * than dropped: the Research Interests breakdown, the full news list (the
  * layout's ticker only teases it), and the visitor map widgets.
  *
- * The field film sits directly under About: the paragraph says the work is
- * on physical machines, and the film is the evidence for that claim, so it
- * reads before the interests breakdown rather than after the papers.
+ * The film sits directly under About: the paragraph says a corrupted belief
+ * ends in a wrong flight path, and the film shows a fleet acting on one
+ * shared picture of the world, so it reads before the interests breakdown
+ * rather than after the papers.
  *
  * The previous homepage is archived at /v1 and tagged v1 in git.
  */
 import InstrumentLayout from "../layouts/InstrumentLayout.astro";
 import FilmFigure from "../components/FilmFigure.astro";
-import { fieldFlight } from "../data/research-projects";
+import { homeFilm } from "../data/research-projects";
 import news from "../data/news.json";
 
 const SELECTED = [
@@ -116,10 +117,10 @@ const recent = [...news].reverse();
 
   <section class="block">
     <div class="sectrow">
-      <div class="mono mono-strong sect">In the field</div>
+      <div class="mono mono-strong sect">A short film</div>
       <a class="mono more" href="/research">The programme it belongs to &rarr;</a>
     </div>
-    <FilmFigure film={fieldFlight} />
+    <FilmFigure film={homeFilm} />
   </section>
 
   <section class="block">

@@ -3,7 +3,7 @@
  * One film, with its caption bar.
  *
  * Shared by /research (where a programme may show several) and the homepage
- * (which shows the field flight), so the playback rules live in one place
+ * (which shows one film of its own), so the playback rules live in one place
  * rather than being restated per page.
  *
  * Lazy and poster-backed, and only playing while on screen — a film the
@@ -58,11 +58,14 @@ const { film } = Astro.props;
   figure + figure {
     margin-top: 16px;
   }
+  /* `auto` lets the poster's own ratio size the box as soon as it loads (the
+     homepage film is 1.94:1, the research films 16:9); 16/9 is only the
+     placeholder before then, so nothing jumps. */
   video {
     width: 100%;
     height: auto;
     display: block;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: auto 16 / 9;
   }
   figcaption {
     display: flex;
