@@ -8,6 +8,10 @@
  * than dropped: the Research Interests breakdown, the full news list (the
  * layout's ticker only teases it), and the visitor map widgets.
  *
+ * The field film sits directly under About: the paragraph says the work is
+ * on physical machines, and the film is the evidence for that claim, so it
+ * reads before the interests breakdown rather than after the papers.
+ *
  * The previous homepage is archived at /v1 and tagged v1 in git.
  */
 import InstrumentLayout from "../layouts/InstrumentLayout.astro";
@@ -111,6 +115,14 @@ const recent = [...news].reverse();
   </section>
 
   <section class="block">
+    <div class="sectrow">
+      <div class="mono mono-strong sect">In the field</div>
+      <a class="mono more" href="/research">The programme it belongs to &rarr;</a>
+    </div>
+    <FilmFigure film={fieldFlight} />
+  </section>
+
+  <section class="block">
     <div class="mono mono-strong sect">Research Interests</div>
     <div class="interests">
       {
@@ -159,14 +171,6 @@ const recent = [...news].reverse();
         ))
       }
     </ol>
-  </section>
-
-  <section class="block">
-    <div class="sectrow">
-      <div class="mono mono-strong sect">In the field</div>
-      <a class="mono more" href="/research">The programme it belongs to &rarr;</a>
-    </div>
-    <FilmFigure film={fieldFlight} />
   </section>
 
   <details class="block visitors">
