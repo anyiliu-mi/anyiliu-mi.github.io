@@ -24,6 +24,7 @@ export interface Film {
   poster: string;
   caption: string;
   badge: string;
+  credit?: string;
   /** set when the file carries a score, which makes the page offer a sound toggle */
   sound?: boolean;
 }
@@ -47,14 +48,14 @@ const ME = '<strong class="me">A. Liu</strong>';
  * the homepage, not repeated on /research. It replaced the field flight of
  * the lab's own airframe in December 2026.
  *
- * The web edition uses a 2.40:1 frame and a poster with the same ratio.
+ * The full 4K master is served as a GitHub release asset.
  */
 export const homeFilm: Film = {
-  src: "/media/v-ashes-lifeline.mp4",
-  poster: "/media/p-ashes-lifeline.jpg",
+  src: "https://github.com/anyiliu-mi/anyiliu-mi.github.io/releases/download/above-the-ashes-lifeline-4k/Above-the-Ashes-Lifeline-4K-UHD.mp4",
+  poster: "/media/p-ashes-lifeline-4k.jpg",
   caption: "Above the Ashes: Lifeline · a rescue swarm flying on one shared picture of the world",
-  badge: "Animation &nbsp;·&nbsp; 2:29",
-  sound: true,
+  badge: "4K UHD &nbsp;·&nbsp; 2:29",
+  credit: "Made by Anyi Liu in collaboration with Astra 6.3.",
 };
 
 export const projects: Project[] = [

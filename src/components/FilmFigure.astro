@@ -9,7 +9,7 @@
  * Lazy and poster-backed, and only playing while on screen — a film the
  * visitor cannot see is a decoder running for nothing.
  *
- * A film carrying a score still starts muted, because sound nobody asked for
+ * An autoplaying film carrying a score still starts muted, because sound nobody asked for
  * is worse than no sound, and offers a toggle instead. Muted is also the only
  * state a browser will autoplay, so the un-mute necessarily happens inside a
  * user gesture, which is exactly when it is allowed.
@@ -18,25 +18,30 @@ import type { Film } from "../data/research-projects";
 
 interface Props {
   film: Film;
+  controls?: boolean;
 }
-const { film } = Astro.props;
+const { film, controls = false } = Astro.props;
 ---
 
 <figure>
   <video
     src={film.src}
     poster={film.poster}
-    loop
-    muted
+    controls={controls}
+    loop={!controls}
+    muted={!controls}
     playsinline
     preload="none"
-    data-autoplay-in-view
+    data-autoplay-in-view={controls ? undefined : true}
     aria-label={film.caption}></video>
   <figcaption>
-    <span class="cap">{film.caption}</span>
+    <span class="cap">
+      {film.caption}
+      {film.credit && <span class="credit">{film.credit}</span>}
+    </span>
     <span class="tail">
       {
-        film.sound && (
+        !controls && film.sound && (
           <button type="button" class="sound" data-sound-toggle aria-pressed="false">
             <span class="dot" aria-hidden="true" />
             <span class="slabel">Sound off</span>
@@ -58,9 +63,7 @@ const { film } = Astro.props;
   figure + figure {
     margin-top: 16px;
   }
-  /* `auto` lets the poster's own ratio size the box as soon as it loads (the
-     homepage film is 1.94:1, the research films 16:9); 16/9 is only the
-     placeholder before then, so nothing jumps. */
+  /* Use the poster ratio as soon as it loads, with a 16:9 placeholder. */
   video {
     width: 100%;
     height: auto;
@@ -84,6 +87,13 @@ const { film } = Astro.props;
   }
   .cap {
     min-width: 0;
+  }
+  .credit {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    letter-spacing: normal;
+    text-transform: none;
   }
   .tail {
     display: flex;

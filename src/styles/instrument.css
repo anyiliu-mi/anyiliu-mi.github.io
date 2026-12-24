@@ -214,7 +214,7 @@
     }
 
     /* a looping film is motion the visitor did not ask for */
-    .instrument video {
+    .instrument video[data-autoplay-in-view] {
         display: none;
     }
 }
