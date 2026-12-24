@@ -47,15 +47,13 @@ const ME = '<strong class="me">A. Liu</strong>';
  * the homepage, not repeated on /research. It replaced the field flight of
  * the lab's own airframe in December 2026.
  *
- * The file is 1280×660: the master was letterboxed to ~1.94:1 inside a 720p
- * frame and the bars are cropped off rather than shipped, so FilmFigure takes
- * its box ratio from the poster instead of assuming 16:9.
+ * The web edition uses a 2.40:1 frame and a poster with the same ratio.
  */
 export const homeFilm: Film = {
-  src: "/media/v-ashes.mp4",
-  poster: "/media/p-ashes.jpg",
-  caption: "Above the Ashes · a rescue swarm flying on one shared picture of the world",
-  badge: "Animation &nbsp;·&nbsp; 1:30",
+  src: "/media/v-ashes-lifeline.mp4",
+  poster: "/media/p-ashes-lifeline.jpg",
+  caption: "Above the Ashes: Lifeline · a rescue swarm flying on one shared picture of the world",
+  badge: "Animation &nbsp;·&nbsp; 2:29",
   sound: true,
 };
 
