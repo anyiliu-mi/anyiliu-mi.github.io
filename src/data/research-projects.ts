@@ -51,7 +51,7 @@ const ME = '<strong class="me">A. Liu</strong>';
  * The full 4K master is served as a GitHub release asset.
  */
 export const homeFilm: Film = {
-  src: "https://github.com/anyiliu-mi/anyiliu-mi.github.io/releases/download/above-the-ashes-lifeline-4k/Above-the-Ashes-Lifeline-4K-UHD-Overflight-Avenue.mp4",
+  src: "https://github.com/anyiliu-mi/anyiliu-mi.github.io/releases/download/above-the-ashes-lifeline-4k/Above-the-Ashes-Lifeline-Relief-4K-Binaural.mp4",
   poster: "/media/p-ashes-lifeline-sunrise.jpg",
   caption: "Above the Ashes: Lifeline · a rescue swarm flying on one shared picture of the world",
   badge: "4K UHD &nbsp;·&nbsp; 2:29",
